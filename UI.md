@@ -45,10 +45,18 @@ Reviewed: 2026-11-29.
 - Insert user or imported text with `textContent` or an escaping helper, never raw `innerHTML`.
 
 ## Dependencies
-Order: web platform, then existing app code, then one approved library, then ask.
+Order: web platform, then existing app code, then one approved library, then ask. For a new project, start from J's defaults below.
 - Ask before adding any runtime dependency.
 - Offline apps: no CDN imports. Bundle or vendor a pinned version, add it to the service worker cache and bump the cache name.
 - Check license, last release and the app's minimum browser/OS first.
+
+## J's defaults for new projects
+From J's `~/.claude/CLAUDE.md`. If a project already uses a UI library or styling system, stick with it; these apply only to new projects or when nothing is in place, and they win over the tables below for that case.
+- Default stack: **shadcn/ui + Tailwind CSS**.
+- Primitives: **Radix UI** when building custom components.
+- Full component kits, when a complete kit fits better than shadcn: **Mantine**, **Chakra UI** or **MUI**.
+- Animation: **Framer Motion** (now published as `motion`).
+- Non-React or plain HTML pages: **DaisyUI** (on Tailwind).
 
 ## Approved libraries: plain JavaScript / web components
 | Need | Use |
